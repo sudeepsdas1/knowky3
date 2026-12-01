@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#E8F6FF" />
+  <title>Knowky</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top bar: logo + name, stars (facts viewed), trophies (quiz results) -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><span>K</span><svg class="brand-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span>
+        <span class="brand-name">Knowky</span>
+      </div>
+      <div class="pills">
+        <span class="pill pill-star" title="Stars: +1 for every new fact you view">
+          <svg viewBox="0 0 24 24"><path fill="#FFC800" stroke="#E5A800" stroke-width="1.2" stroke-linejoin="round" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+          <b id="hdr-stars">0</b>
+        </span>
+        <span class="pill pill-trophy" title="Trophies: earned by winning quizzes">
+          <svg viewBox="0 0 24 24"><path fill="#FF9600" d="M7 2.5h10V4h3.5v3.2A4.3 4.3 0 0 1 16.4 11.5 5.1 5.1 0 0 1 13 14.4V17h3.2v3.5H7.8V17H11v-2.6a5.1 5.1 0 0 1-3.4-2.9A4.3 4.3 0 0 1 3.5 7.2V4H7zM5.5 6v1.2A2.3 2.3 0 0 0 7 9.4V6zm13 0H17v3.4a2.3 2.3 0 0 0 1.5-2.2z"/></svg>
+          <b id="hdr-trophies">0</b>
+        </span>
+      </div>
+    </header>
+
+    <main class="screens">
+      <!-- FACTS -->
+      <section id="screen-facts" class="screen active" aria-label="Knowky Facts">
+        <div class="chip-row" id="fact-filters"></div>
+        <div class="deck" id="deck"></div>
+        <div class="gesture-hint">
+          <span>← Save</span><span>↑ Next</span><span>↓ Back</span><span>Share →</span>
+        </div>
+      </section>
+
+      <!-- TRIVIA -->
+      <section id="screen-trivia" class="screen scroll" aria-label="Trivia">
+        <div class="pad">
+          <div class="rating-card">
+            <div>
+              <div class="eyebrow">Your trophies</div>
+              <div class="rating-big" id="trivia-trophies">0</div>
+              <div class="wl" id="trivia-wl">0 wins · 0 losses · 0 draws</div>
+            </div>
+            <svg class="rating-trophy" viewBox="0 0 24 24"><path fill="#FFC800" d="M7 2.5h10V4h3.5v3.2A4.3 4.3 0 0 1 16.4 11.5 5.1 5.1 0 0 1 13 14.4V17h3.2v3.5H7.8V17H11v-2.6a5.1 5.1 0 0 1-3.4-2.9A4.3 4.3 0 0 1 3.5 7.2V4H7zM5.5 6v1.2A2.3 2.3 0 0 0 7 9.4V6zm13 0H17v3.4a2.3 2.3 0 0 0 1.5-2.2z"/></svg>
+          </div>
+          <div class="rules">⚡ Every game: <b>20 questions</b> · <b>30 seconds</b> · most correct answers wins</div>
+
+          <div class="mode-grid">
+            <button class="mode-card mode-random" id="btn-random">
+              <span class="mode-title">Random Trivia</span>
+              <span class="mode-sub">Mixed questions vs a player</span>
+            </button>
+            <button class="mode-card mode-solo" id="btn-solo">
+              <span class="mode-title">Solo Mode</span>
+              <span class="mode-sub">Practise on your own</span>
+            </button>
+          </div>
+
+          <div class="section-head">
+            <h2>Global Topics</h2>
+            <span class="muted small">Post a topic, or join one</span>
+          </div>
+          <form class="post-box" id="post-form" autocomplete="off">
+            <input id="post-input" maxlength="30" placeholder="Type a topic, e.g. Planets" />
+            <button type="submit" class="btn btn-primary">Post</button>
+          </form>
+          <div class="post-hint" id="post-hint"></div>
+          <div id="my-challenges"></div>
+          <div id="global-list" class="challenge-list"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="screen-profile" class="screen scroll" aria-label="Profile">
+        <div class="pad">
+          <div class="profile-hero">
+            <button class="avatar-xl" id="profile-avatar" aria-label="Change avatar">🦊</button>
+            <div class="profile-name-wrap">
+              <input id="profile-name" class="profile-name" maxlength="16" value="Explorer" aria-label="Your name" />
+              <div class="muted small">Tap your name or avatar to change them</div>
+            </div>
+          </div>
+          <div class="avatar-picker hidden" id="avatar-picker"></div>
+
+          <div class="streak-card">
+            <div class="streak-top">
+              <svg class="flame" viewBox="0 0 24 24"><path fill="#FF9600" d="M12 2c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.3 2.6-5.6.2 1.7 1 2.8 2.2 3.4C10.6 7.6 11 4.6 12 2z"/><path fill="#FFC800" d="M12 12.2c.6 1.6 2.6 2.4 2.6 4.6a2.6 2.6 0 0 1-5.2 0c0-1.5.9-2.5 1.6-3.1.1.7.4 1.1.9 1.3-.1-1.1 0-2 .1-2.8z"/></svg>
+              <div>
+                <div class="streak-num"><span id="streak-count">1</span> day streak</div>
+                <div class="muted small" id="streak-sub">Open Knowky every day to keep it going!</div>
+              </div>
+            </div>
+            <div class="week" id="week"></div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat stat-a"><div class="stat-val" id="st-stars">0</div><div class="stat-lbl">Stars</div></div>
+            <div class="stat stat-b"><div class="stat-val" id="st-facts">0</div><div class="stat-lbl">Facts explored</div></div>
+            <div class="stat stat-c"><div class="stat-val" id="st-trophies">0</div><div class="stat-lbl">Trophies</div></div>
+            <div class="stat stat-d"><div class="stat-val" id="st-record">0-0-0</div><div class="stat-lbl">Won-Lost-Drawn</div></div>
+            <div class="stat stat-e"><div class="stat-val" id="st-solo">–</div><div class="stat-lbl">Best solo score</div></div>
+            <div class="stat stat-f"><div class="stat-val" id="st-played">0</div><div class="stat-lbl">Quizzes played</div></div>
+          </div>
+
+          <div class="section-head"><h2>Saved facts</h2><span class="muted small" id="saved-count"></span></div>
+          <div id="saved" class="saved-list"></div>
+
+          <div class="section-head"><h2>Recent games</h2></div>
+          <div id="history" class="history"></div>
+
+          <p class="note">Knowky has no account and no online database. Your progress is kept only on this phone.<br>Pictures come from Wikipedia / Wikimedia Commons and belong to their creators (credits are shown on each picture).</p>
+          <button class="btn btn-ghost btn-block" id="reset-btn">Reset my progress</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="facts">
+        <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3" stroke-linecap="round"/></svg><span>Facts</span>
+      </button>
+      <button class="tab" data-tab="trivia">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" stroke-linejoin="round"/></svg><span>Trivia</span>
+      </button>
+      <button class="tab" data-tab="profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>Profile</span>
+      </button>
+    </nav>
+
+    <div class="overlay hidden" id="overlay"></div>
+    <div class="modal-wrap hidden" id="modal"></div>
+    <div class="toasts" id="toasts"></div>
+  </div>
+
+  <script src="js/vendor/capacitor.js"></script>
+  <script src="js/vendor/capacitor-app.js"></script>
+  <script src="js/vendor/capacitor-share.js"></script>
+  <script src="js/image-manifest.js"></script>
+  <script src="js/data-facts.js"></script>
+  <script src="js/data-questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
